@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cj3ggdi6os5y7"]
+
+[ext_resource type="Texture2D" uid="uid://dkgq8hd0sir4d" path="res://trump head.png" id="1_1sp20"]
+[ext_resource type="Script" uid="uid://ck8s37g4yb5eh" path="res://danger.gd" id="2_011eo"]
+[ext_resource type="Script" uid="uid://bu1dpsddbb0lp" path="res://hitbox.gd" id="3_pwan8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sp20"]
+size = Vector2(652.569, 287.13495)
+
+[node name="Sprite2D" type="Sprite2D"]
+position = Vector2(214.00002, 190)
+scale = Vector2(0.34938836, 0.8811189)
+texture = ExtResource("1_1sp20")
+script = ExtResource("2_011eo")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-68.69152, -4.5396814)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(68.69147, 4.539687)
+shape = SubResource("RectangleShape2D_1sp20")
+script = ExtResource("3_pwan8")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
